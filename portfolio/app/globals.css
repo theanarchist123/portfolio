@@ -151,7 +151,15 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
 .hero__slash { position: absolute; left: -2%; right: -2%; top: 35%; height: min(18vw, 33svh); z-index: -2; pointer-events: none; rotate: -1.5deg; }
 .hero__slash span { display: block; width: 100%; height: 100%; background: var(--accent); -webkit-mask: url(/art/slash.webp) center / 100% 100% no-repeat; mask: url(/art/slash.webp) center / 100% 100% no-repeat; }
-.hero__art { position: absolute; right: 0; bottom: 0; z-index: -1; height: 86%; aspect-ratio: 668 / 703; max-width: 62vw; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%); mask-image: linear-gradient(90deg, transparent 0%, #000 18%); }
+/* Hero figure, sized the way the original sizes its artwork: it follows screen width and height,
+   and its feet may sit just below the fold on shorter laptop screens. */
+.hero__art {
+  --orig-h: max(100svh, calc(min(19.4vw, 29svh) * 1.8 + clamp(25rem, 6rem + 25vw, 28rem)));
+  --fig-h: max(calc(var(--orig-h) * .76), calc(min(60vw, 70rem) * .6841));
+  position: absolute; right: 0; bottom: calc(100% - var(--orig-h)); z-index: -1;
+  height: var(--fig-h); width: calc(var(--fig-h) * .9502); mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%); mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+}
 .living, .living__img, .living__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .living__img { object-fit: cover; }
 .living[data-ready="true"] .living__img { visibility: hidden; }
@@ -178,7 +186,7 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 .status-dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: var(--accent); animation: blink 1.4s steps(2, jump-none) infinite; }
 @media (max-width: 767px) {
   .hero { height: auto; min-height: 100svh; padding-bottom: 6rem; }
-  .hero__art { top: var(--bar-h); bottom: auto; width: 90vw; max-width: none; aspect-ratio: auto; height: 30svh; -webkit-mask-image: linear-gradient(#000 70%, transparent 99%); mask-image: linear-gradient(#000 70%, transparent 99%); }
+  .hero__art { top: var(--bar-h); bottom: auto; width: 90vw; height: 30svh; -webkit-mask-image: linear-gradient(#000 70%, transparent 99%); mask-image: linear-gradient(#000 70%, transparent 99%); }
   .hero__canvas { opacity: .55; -webkit-mask-image: linear-gradient(#000 22%, transparent 34%); mask-image: linear-gradient(#000 22%, transparent 34%); }
   .hero__top { flex-wrap: wrap; margin-top: calc(30svh - .8rem); row-gap: .4rem; }
   .hero__rule { width: 1.5rem; margin-left: 0; }
