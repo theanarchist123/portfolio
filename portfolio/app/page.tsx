@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import CopyEmail from "@/components/CopyEmail";
 import Living from "@/components/fx/Living";
 import { ChapterHead, Tapes, css } from "@/components/Bits";
+import { art } from "@/lib/art";
 import { experience, layers, offers, person, projects, receipts, shelf, snaps } from "@/data/content";
 
 const TECH = ["Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL", "LangGraph", "Redis", "Docker"];
@@ -88,7 +89,7 @@ export default function Home() {
       {/* statement */}
       <section className="statement on-ink" aria-label="The model proposes. Code decides.">
         <div className="statement__cut" data-reveal="slit">
-          <img src="/art/eyes.webp" alt="" loading="lazy" data-zoom="1.18" />
+          <img src={art.eyes} alt="" loading="lazy" data-zoom="1.18" />
           <span className="statement__lines" />
         </div>
         <div className="statement__track">
@@ -104,7 +105,7 @@ export default function Home() {
         <div className="comic">
           <article className="spanel spanel--place" data-reveal="clip">
             <p className="spanel__no label">1</p>
-            <div className="spanel__bg"><img src="/art/cliff.webp" alt="" loading="lazy" data-zoom="1.2" /></div>
+            <div className="spanel__bg"><img src={art.cliff} alt="" loading="lazy" data-zoom="1.2" /></div>
             <div className="spanel__cap"><h3 className="display">Mumbai</h3><p>I study Information Technology at VESIT, Mumbai. CGPA 8.97, class of 2027.</p></div>
           </article>
           <article className="spanel spanel--quote" data-reveal="clip">
@@ -115,32 +116,36 @@ export default function Home() {
           </article>
           <article className="spanel spanel--deadline" data-reveal="clip">
             <p className="spanel__no label">3</p>
-            <div className="spanel__bg"><img src="/art/dash.webp" alt="" loading="lazy" data-zoom="1.2" /></div>
+            <div className="spanel__bg"><img src={art.dash} alt="" loading="lazy" data-zoom="1.2" /></div>
             <div className="spanel__cap"><h3 className="display">Deadlines</h3><p>Hackathons taught me to scope hard: 1st at Nexathon, 2nd at Hackcelestial, finalist four times.</p></div>
           </article>
           <article className="spanel spanel--now" data-reveal="clip">
             <p className="spanel__no label">4</p>
-            <div className="spanel__bg spanel__bg--plain"><img src="/art/desk.webp" alt="" loading="lazy" data-zoom="1.2" /></div>
+            <div className="spanel__bg spanel__bg--plain"><img src={art.desk} alt="" loading="lazy" data-zoom="1.2" /></div>
             <div className="spanel__cap"><h3 className="display">Now<span className="spanel__live" /></h3><p>Looking for a 6-month internship in backend, full stack or applied AI.</p></div>
           </article>
           <article className="spanel spanel--motto on-ink" data-reveal="clip">
             <p className="spanel__no label">5</p>
-            <div className="spanel__bg spanel__bg--plain"><img src="/art/field.webp" alt="" loading="lazy" data-zoom="1.2" /></div>
+            <div className="spanel__bg spanel__bg--plain"><img src={art.field} alt="" loading="lazy" data-zoom="1.2" /></div>
             <span className="spanel__lines" />
             <p className="spanel__motto display" data-reveal="lines">Proof <em>&gt;</em><br />Claims</p>
           </article>
         </div>
-        <p className="label mute snaps__title" data-reveal="up">Off the page</p>
-        <ul className="snaps">
-          {snaps.map((s, i) => (
-            <li key={s.src} data-reveal="deal">
-              <figure className="snap" data-tilt style={css({ "--r": `${[-1.6, 1.2, -0.8, 1.8][i % 4]}deg` })}>
-                <img src={s.src} alt="" loading="lazy" />
-                <figcaption className="label">{s.caption}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        {snaps.length > 0 && (
+          <>
+            <p className="label mute snaps__title" data-reveal="up">Off the page</p>
+            <ul className="snaps">
+              {snaps.map((s, i) => (
+                <li key={s.src} data-reveal="deal">
+                  <figure className="snap" data-tilt style={css({ "--r": `${[-1.6, 1.2, -0.8, 1.8][i % 4]}deg` })}>
+                    <img src={s.src} alt="" loading="lazy" />
+                    <figcaption className="label">{s.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
       {/* 05 · EXPERIENCE */}
@@ -197,7 +202,7 @@ export default function Home() {
 
       {/* 07 · SERVICES */}
       <section id="services" className="chapter services on-accent" aria-labelledby="services-title">
-        <div className="services__art" data-parallax="7"><Living name="aura" position={[70, 50]} focus={[0.6, 0.5]} amp={0.005} /></div>
+        <div className="services__art" data-parallax="7"><Living src={art.aura} position={[70, 40]} focus={[0.4, 0.35]} amp={0.004} /></div>
         <ChapterHead n="07" kanji="第七章" label="For hire" plain="For" accent="Hire" id="services-title" lede="Four things I can do on your team, each backed by something already built." />
         <ol className="offers">
           {offers.map((o) => (
@@ -213,7 +218,7 @@ export default function Home() {
 
       {/* 08 · CONTACT */}
       <section id="contact" className="chapter contact on-ink" aria-labelledby="contact-title">
-        <div className="contact__art"><img src="/art/city.webp" alt="" loading="lazy" data-zoom="1.18" /></div>
+        <div className="contact__art"><img src={art.city} alt="" loading="lazy" data-zoom="1.18" /></div>
         <ChapterHead n="08" kanji="第八章" label="Contact" plain="Next chapter:" accent="Your team." id="contact-title" />
         <div className="contact__grid">
           <p className="contact__ask" data-reveal="lines">Hiring an intern for six months? Tell me what you&apos;re building and when you need me.</p>

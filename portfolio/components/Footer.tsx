@@ -14,10 +14,10 @@ export default function Footer() {
       <div className="credits__cols">
         <div><p className="label mute">Author</p><p>{person.fullName}<br />{person.role}, {person.city}</p></div>
         <div><p className="label mute">Set in</p><p>Anton, Archivo, Instrument Serif,<br />JetBrains Mono, Shippori Mincho</p></div>
-        <div><p className="label mute">Made with</p><p>Next.js, TypeScript, GSAP, Lenis<br />and WebGL. Ink art drawn in code.</p></div>
+        <div><p className="label mute">Made with</p><p>Next.js, TypeScript, GSAP, Lenis<br />and WebGL.</p></div>
         <div>
           <p className="label mute">© {new Date().getFullYear()}</p>
-          <p>Design inspired by <a href="https://divyanshu-kubde.vercel.app/" target="_blank" rel="noreferrer">Divyanshu Kubde</a>.<br /><a href="/#opening">Read it again ↑</a></p>
+          <p>{person.fullName}.<br /><a href="/#opening">Read it again ↑</a></p>
         </div>
       </div>
     </footer>

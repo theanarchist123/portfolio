@@ -24,14 +24,15 @@ void main(){
   ) * uAmp * near;
   vec2 p = uv + gust;
   float inside = step(0., p.x) * step(p.x, 1.) * step(0., p.y) * step(p.y, 1.);
-  float dark = 1. - texture2D(uTex, p).r;
+  vec4 tx = texture2D(uTex, p);
+  float dark = (1. - tx.r) * tx.a;
   float a = smoothstep(.05, .92, dark) * inside;
   gl_FragColor = vec4(uInk * a, a);
 }`;
 
-type Props = { name: string; position?: [number, number]; focus?: [number, number]; amp?: number; drift?: number; ink?: string };
+type Props = { src: string; fit?: "cover" | "contain"; position?: [number, number]; focus?: [number, number]; amp?: number; drift?: number; ink?: string };
 
-export default function Living({ name, position = [50, 50], focus = [0.5, 0.5], amp = 0.0036, drift = 16, ink = "--ink" }: Props) {
+export default function Living({ src, fit = "cover", position = [50, 50], focus = [0.5, 0.5], amp = 0.0036, drift = 16, ink = "--ink" }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   const on = useMotion();
@@ -60,7 +61,8 @@ export default function Living({ name, position = [50, 50], focus = [0.5, 0.5], 
         cv.height = Math.max(1, cv.clientHeight * dpr);
         gl.viewport(0, 0, cv.width, cv.height);
         gl.uniform2f(u("uRes"), cv.width, cv.height);
-        const k = Math.max(cv.width / img.width, cv.height / img.height); // like object-fit: cover
+        const pick = fit === "contain" ? Math.min : Math.max; // same framing as CSS object-fit
+        const k = pick(cv.width / img.width, cv.height / img.height);
         const w = img.width * k, h = img.height * k;
         gl.uniform4f(u("uBox"), (px / 100) * (cv.width - w), (py / 100) * (cv.height - h), w, h);
       };
@@ -89,14 +91,14 @@ export default function Living({ name, position = [50, 50], focus = [0.5, 0.5], 
         () => removeEventListener("pointermove", move),
       );
     };
-    img.src = `/art/${name}.webp`;
+    img.src = src;
     return () => { dead = true; cleanups.forEach((f) => f()); setReady(false); };
-  }, [on, name, px, py, fx, fy, amp, drift, ink]);
+  }, [on, src, fit, px, py, fx, fy, amp, drift, ink]);
 
   return (
     <div className="living" data-ready={ready && on} aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="living__img" src={`/art/${name}.webp`} alt="" style={{ objectPosition: `${px}% ${py}%` }} />
+      <img className="living__img" src={src} alt="" style={{ objectFit: fit, objectPosition: `${px}% ${py}%` }} />
       <canvas ref={ref} className="living__canvas" />
     </div>
   );

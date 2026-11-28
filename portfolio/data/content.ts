@@ -205,13 +205,13 @@ export const shelf = [
   { no: "A4", name: "MindBridge", spine: "MindBridge", line: "Student mental-health support with three escalation tiers.", note: "Next.js · MongoDB", foot: "Side story", href: "https://github.com/theanarchist123/MindBridge" },
 ];
 
-/** "Off the page" polaroids. Replace the files in public/photos with real photos and edit captions. */
-export const snaps = [
-  { src: "/photos/1.webp", caption: "Night shift" },
-  { src: "/photos/2.webp", caption: "Deadline run" },
-  { src: "/photos/3.webp", caption: "Wide view" },
-  { src: "/photos/4.webp", caption: "Mumbai, after dark" },
-];
+/**
+ * "Off the page" polaroids. The row is hidden while this list is empty.
+ * To show it, put your real photos in public/photos and list them, for example:
+ *   { src: "/photos/nexathon.jpg", caption: "Nexathon, 1st place" },
+ */
+export const snaps: { src: string; caption: string }[] = [];
+
 export const layers = [
   { n: "01", name: "Languages", sub: "What I think in", tools: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "Dart"], usedIn: "Everything" },
   { n: "02", name: "Interface", sub: "What people touch", tools: ["Next.js", "React", "React Native (Expo)", "Flutter", "Tailwind CSS", "PWA"], usedIn: "Aangan, Navi, Griha AI" },

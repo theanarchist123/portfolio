@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { finePointer } from "@/lib/fx";
 import { useMotion } from "./fx/useMotion";
 import { person } from "@/data/content";
+import { art } from "@/lib/art";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,7 +40,7 @@ export default function Volume() {
           <div className="volume__face volume__front">
             <p className="volume__top"><span className="volume__mark">{person.initials}</span><span>Vol. 01</span></p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/art/hero.webp" alt="" loading="lazy" />
+            <img src={art.hero} alt="" loading="lazy" />
             <p className="volume__name"><span>Nikhil</span><span>Kadam</span></p>
             <p className="volume__role">{person.role}</p>
           </div>

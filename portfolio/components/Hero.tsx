@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroCanvas from "./fx/HeroCanvas";
 import Living from "./fx/Living";
+import { art } from "@/lib/art";
 import { useMotion } from "./fx/useMotion";
 import { finePointer, frames } from "@/lib/fx";
 import { person } from "@/data/content";
@@ -82,7 +83,7 @@ export default function Hero() {
     <div className="hero-wrap">
     <section ref={ref} id="opening" className="hero on-paper" aria-labelledby="hero-title">
       <HeroCanvas />
-      <div className="hero__art"><Living name="hero" position={[72, 100]} focus={[0.74, 0.36]} /></div>
+      <div className="hero__art"><Living src={art.hero} fit="contain" position={[100, 100]} focus={[0.42, 0.34]} /></div>
       <div className="hero__slash" aria-hidden="true"><span /></div>
 
       <div className="hero__top" data-intro>
