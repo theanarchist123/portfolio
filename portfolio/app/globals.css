@@ -20,6 +20,7 @@
   --slam: cubic-bezier(.16, 1, .3, 1);
   --cutease: cubic-bezier(.76, 0, .24, 1);
 }
+.hero, .hero__art { --orig-h: max(100svh, calc(min(19.4vw, 29svh) * 1.8 + clamp(25rem, 6rem + 25vw, 28rem) + 1rem)); }
 
 /* ───────── Base ───────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -104,7 +105,8 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 @media (max-width: 899px) { .rail__chapter { display: none; } }
 
 /* ───────── Top bar ───────── */
-.topbar { position: fixed; inset: 0 0 auto; height: var(--bar-h); z-index: 70; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gut); background: var(--paper); color: var(--ink); border-bottom: 2px solid var(--ink); }
+.topbar { position: fixed; inset: 0 0 auto; height: var(--bar-h); z-index: 70; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gut); color: var(--ink); border-bottom: 2px solid transparent; transition: background-color .25s, border-color .25s; }
+.topbar.is-stuck { background: var(--paper); border-bottom-color: var(--ink); }
 .brand { display: flex; align-items: center; gap: .65rem; }
 .brand__mark { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; background: var(--ink); color: var(--paper); font: 400 1.2rem/1 var(--font-display); clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 100%, 0 78%); }
 .brand__handle { font: 600 .72rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -147,18 +149,18 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 [data-motion="off"] .menu, [data-motion="off"] .menu li { transition: none; }
 
 /* ───────── Hero ───────── */
-.hero { position: relative; isolation: isolate; height: 100svh; min-height: 38rem; display: flex; flex-direction: column; padding: calc(var(--bar-h) + 1.1rem) var(--gut) 1.5rem; overflow: hidden; }
+.hero { position: relative; isolation: isolate; min-height: var(--orig-h); display: flex; flex-direction: column; padding: calc(var(--bar-h) + 1.1rem) var(--gut) 5.4rem; overflow: hidden; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
-.hero__slash { position: absolute; left: -2%; right: -2%; top: 35%; height: min(18vw, 33svh); z-index: -2; pointer-events: none; rotate: -1.5deg; }
-.hero__slash span { display: block; width: 100%; height: 100%; background: var(--accent); -webkit-mask: url(/art/slash.webp) center / 100% 100% no-repeat; mask: url(/art/slash.webp) center / 100% 100% no-repeat; }
+.hero__stage { position: relative; margin-block: auto; }
+.hero__slash { position: absolute; left: calc(-1 * var(--gut) - 10vw); top: 22%; width: 130vw; height: 76%; z-index: -2; overflow: visible; fill: var(--accent); pointer-events: none; }
+
 /* Hero figure, sized the way the original sizes its artwork: it follows screen width and height,
    and its feet may sit just below the fold on shorter laptop screens. */
 .hero__art {
-  --orig-h: max(100svh, calc(min(19.4vw, 29svh) * 1.8 + clamp(25rem, 6rem + 25vw, 28rem)));
   --fig-h: max(calc(var(--orig-h) * .76), calc(min(60vw, 70rem) * .6841));
-  position: absolute; right: 0; bottom: calc(100% - var(--orig-h)); z-index: -1;
+  position: absolute; right: max(0px, calc(min(60vw, 70rem) * .28 - var(--fig-h) * .2871)); bottom: calc(100% - var(--orig-h)); z-index: -1;
   height: var(--fig-h); width: calc(var(--fig-h) * .9502); mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%); mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 90%, transparent 100%);
 }
 .living, .living__img, .living__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .living__img { object-fit: cover; }
@@ -167,7 +169,7 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 .hero__kanji { font-size: clamp(1.4rem, 2.2vw, 2.1rem); }
 .hero__rule { width: clamp(1.5rem, 4vw, 3.5rem); height: 2px; background: var(--accent); margin-left: .6rem; }
 .hero__role { color: var(--accent); }
-.hero__title { position: relative; margin-top: auto; margin-bottom: auto; width: fit-content; }
+.hero__title { position: relative; width: fit-content; }
 .hero__name { font-size: min(var(--fs-hero), 29svh); line-height: .9; }
 .hero__word { display: block; white-space: nowrap; }
 .hero__word--solid { position: relative; }
@@ -180,6 +182,8 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 .hero__tag { font: 400 clamp(1.6rem, 2.5vw, 2.4rem)/1.06 var(--font-serif); }
 .hero__tag em { color: var(--accent); }
 .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.15rem; }
+.hero__foot .hero__ctas { flex-direction: column; align-items: flex-start; }
+.hero__foot .hero__ctas .btn { min-width: 13.75rem; }
 .facts { font: 500 .74rem/1.55 var(--font-mono); }
 .facts div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .6rem; padding: .22rem 0; }
 .facts dt { color: var(--mute); text-transform: uppercase; letter-spacing: .1em; }
@@ -191,12 +195,13 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
   .hero__top { flex-wrap: wrap; margin-top: calc(30svh - .8rem); row-gap: .4rem; }
   .hero__rule { width: 1.5rem; margin-left: 0; }
   .hero__role { flex: 1 1 60%; }
-  .hero__title { margin: .6rem 0 1rem; }
+  .hero__stage { margin: .6rem 0 1rem; }
   .hero__name { font-size: 24vw; }
   .hero__word--line { margin-left: 0; }
-  .hero__slash { top: 40%; height: 26vw; }
+  .hero__slash { top: 24%; height: 78%; }
   .hero__foot { grid-template-columns: 1fr; }
-  .hero__ctas .btn { flex: 1 1 100%; }
+  .hero__foot .hero__ctas { align-items: stretch; }
+  .hero__ctas .btn { align-self: stretch; }
 }
 
 /* ───────── Crossing tapes ───────── */
@@ -213,12 +218,14 @@ html[data-loading] .hero__ink { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
 [data-motion="on"] .tape--b .tape__track { animation-duration: 58s; animation-direction: reverse; }
 @keyframes tape { to { translate: -50% 0 } }
 
-.hero-wrap + .tapes { margin-top: -2.25rem; }
 
 /* ───────── Chapter heading ───────── */
-.chapter { position: relative; padding: clamp(5.5rem, 11vw, 10rem) var(--gut) clamp(4rem, 8vw, 7rem); overflow-x: clip; }
+.chapter { position: relative; isolation: isolate; padding: clamp(5.5rem, 11vw, 10rem) var(--gut) clamp(4rem, 8vw, 7rem); overflow: clip; }
 .ch-head { position: relative; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.ch-ghost { position: absolute; right: -.04em; top: -.34em; z-index: 0; font-size: clamp(11rem, 33vw, 36rem); line-height: .85; color: transparent; -webkit-text-stroke: 3px color-mix(in srgb, currentColor 17%, transparent); pointer-events: none; user-select: none; }
+.ch-ghost { position: absolute; right: -.04em; top: calc(3.5rem - clamp(5.5rem, 11vw, 10rem)); z-index: -1; font-size: clamp(11rem, 33vw, 36rem); line-height: .85; color: transparent; -webkit-text-stroke: 3px var(--ghost); pointer-events: none; user-select: none; }
+.on-paper, .on-paper-2 { --ghost: color-mix(in srgb, var(--ink) 17%, transparent); }
+.on-ink { --ghost: color-mix(in srgb, var(--paper) 22%, transparent); }
+.on-accent { --ghost: color-mix(in srgb, var(--on-accent) 26%, transparent); }
 .ch-meta { position: relative; color: var(--mute); margin-bottom: .8rem; }
 .ch-meta .jp { color: var(--accent); font-size: 1rem; margin-right: .4rem; }
 .on-ink .ch-meta .jp { color: var(--accent-hi); }

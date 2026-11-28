@@ -84,7 +84,6 @@ export default function Hero() {
     <section ref={ref} id="opening" className="hero on-paper" aria-labelledby="hero-title">
       <HeroCanvas />
       <div className="hero__art"><Living src={art.hero} fit="contain" position={[100, 100]} focus={[0.42, 0.34]} /></div>
-      <div className="hero__slash" aria-hidden="true"><span /></div>
 
       <div className="hero__top" data-intro>
         <span className="hero__kanji jp" lang="ja">第一章</span>
@@ -93,6 +92,20 @@ export default function Hero() {
         <span className="label hero__role">{person.role} · {person.city}</span>
       </div>
 
+      <div className="hero__stage">
+      {/* one solid ink stroke; the noise filter only roughens its edges */}
+      <svg className="hero__slash" viewBox="0 0 1300 440" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="nk-edge" x="-5%" y="-30%" width="110%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.11" numOctaves="3" seed="12" />
+            <feDisplacementMap in="SourceGraphic" scale="30" />
+          </filter>
+        </defs>
+        <g filter="url(#nk-edge)">
+          <path d="M-10 288 C 130 262, 300 262, 470 226 S 820 188, 960 150 S 1180 112, 1320 108 L 1316 178 C 1170 184, 1060 214, 930 232 S 640 280, 470 306 S 150 344, -6 368 Z" />
+          <path d="M90 372 L 250 352 L 232 362 Z M 668 292 L 838 262 L 826 270 Z M 1010 124 L 1150 100 L 1140 108 Z" />
+        </g>
+      </svg>
       <div className="hero__title">
         <h1 id="hero-title" className="hero__name display" aria-label={person.name}>
           <span className="hero__word hero__word--solid" aria-hidden="true">
@@ -101,6 +114,7 @@ export default function Hero() {
           </span>
           <span className="hero__word hero__word--line" aria-hidden="true"><Letters word={LAST} /></span>
         </h1>
+      </div>
       </div>
 
       <div className="hero__foot">

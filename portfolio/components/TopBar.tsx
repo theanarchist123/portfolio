@@ -11,6 +11,14 @@ export default function TopBar() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState("blood");
   const [motion, setMotion] = useState("on");
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 8);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme ?? "blood");
@@ -53,7 +61,7 @@ export default function TopBar() {
 
   return (
     <>
-      <header className="topbar">
+      <header className={stuck ? "topbar is-stuck" : "topbar"}>
         <a href="/#opening" className="brand" aria-label={`${person.name}: back to the top`}>
           <span className="brand__mark">{person.initials}</span>
           <span className="brand__handle">theanarchist123</span>

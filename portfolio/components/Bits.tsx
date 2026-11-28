@@ -22,7 +22,7 @@ export function Tapes({ a, b, tone = "ink-paper" }: { a: string[]; b: string[]; 
 export function ChapterHead({ n, kanji, label, plain, accent, lede, id }: { n: string; kanji: string; label: string; plain: string; accent: string; lede?: string; id: string }) {
   return (
     <header className="ch-head">
-      <span className="ch-ghost display" data-parallax="22" aria-hidden="true">{n}</span>
+      <span className="ch-ghost display" data-parallax="8" aria-hidden="true">{n}</span>
       <p className="ch-meta label" data-reveal="up"><span className="jp" lang="ja">{kanji}</span> {"//"} Chapter {n} — {label}</p>
       <h2 id={id} className="ch-title display" data-reveal="chars">{plain} <span>{accent}</span></h2>
       {lede ? <p className="ch-lede" data-reveal="lines">{lede}</p> : null}
